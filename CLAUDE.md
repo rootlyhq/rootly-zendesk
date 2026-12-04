@@ -13,7 +13,7 @@ This is a Zendesk App Framework (ZAF) v2 app that integrates Rootly incident man
 - `yarn start` — shortcut for `zcli apps:server dist` (serves built app to Zendesk with `?zcli_apps=true`)
 - `yarn run build` — production build (output to `dist/`)
 - `yarn test` — run Jest tests
-- `yarn lint` — run ESLint (neostandard config)
+- `yarn lint` — run oxlint (`yarn lint:fix` to auto-fix)
 
 ## Architecture
 
@@ -41,7 +41,7 @@ Tests use Jest with jsdom environment. Specs live in `spec/`. The ZAF client is 
 
 ## Linting
 
-Uses ESLint 10 with the [neostandard](https://github.com/neostandard/neostandard) flat config (`eslint.config.js`) — StandardJS style, no semicolons. Run `yarn lint` to check. JSX uses React's automatic runtime, so components don't `import React`.
+Uses [oxlint](https://oxc.rs/docs/guide/usage/linter) configured in `.oxlintrc.json`, migrated from the [neostandard](https://github.com/neostandard/neostandard) ESLint config with `@oxlint/migrate` — StandardJS style, no semicolons. Style rules oxlint doesn't implement natively run through `@stylistic/eslint-plugin` as an oxlint `jsPlugins` entry. There is no ESLint anymore; don't add `eslint.config.js`. Run `yarn lint` to check. JSX uses React's automatic runtime, so components don't `import React`.
 
 ## Package Manager
 

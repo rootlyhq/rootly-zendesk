@@ -72,10 +72,11 @@ Specs live under the `spec` directory.
 
 ## Linting
 
-Code style is [neostandard](https://github.com/neostandard/neostandard) (ESLint flat config in `eslint.config.js`). To lint:
+Linting uses [oxlint](https://oxc.rs/docs/guide/usage/linter) with the [neostandard](https://github.com/neostandard/neostandard) rule set (StandardJS style), configured in `.oxlintrc.json`. To lint:
 
 ```
 yarn lint
+yarn lint:fix   # auto-fix what it can
 ```
 
 ## Deploying
