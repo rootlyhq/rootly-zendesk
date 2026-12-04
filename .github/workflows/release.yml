@@ -38,10 +38,28 @@ jobs:
             echo "Tag ${GITHUB_REF_NAME} does not match manifest version ${manifest_version}"
             exit 1
           fi
-      - name: Validate with Zendesk
+      # zcli's built-in client-credentials flow hardcodes scope "read write"
+      # (full account access). Mint a short-lived token limited to the apps
+      # API instead and hand it to zcli via ZENDESK_OAUTH_TOKEN.
+      - name: Get Zendesk OAuth token
         env:
           ZENDESK_OAUTH_CLIENT_ID: ${{ secrets.ZENDESK_OAUTH_CLIENT_ID }}
           ZENDESK_OAUTH_CLIENT_SECRET: ${{ secrets.ZENDESK_OAUTH_CLIENT_SECRET }}
+        run: |
+          response=$(jq -n \
+            --arg id "$ZENDESK_OAUTH_CLIENT_ID" \
+            --arg secret "$ZENDESK_OAUTH_CLIENT_SECRET" \
+            '{grant_type: "client_credentials", client_id: $id, client_secret: $secret, scope: "apps:read apps:write", expires_in: 1800}' \
+            | curl -sS -X POST "https://${ZENDESK_SUBDOMAIN}.zendesk.com/oauth/tokens" \
+                -H 'Content-Type: application/json' --data-binary @-)
+          token=$(jq -r '.access_token // empty' <<< "$response")
+          if [ -z "$token" ]; then
+            echo "Failed to get Zendesk OAuth token: $(jq -c '{error, error_description}' <<< "$response" 2>/dev/null || echo 'unparseable response')"
+            exit 1
+          fi
+          echo "::add-mask::$token"
+          echo "ZENDESK_OAUTH_TOKEN=$token" >> "$GITHUB_ENV"
+      - name: Validate with Zendesk
         run: $ZCLI apps:validate dist
       - name: Package app
         run: cd dist && zip -r "../rootly-zendesk-${GITHUB_REF_NAME}.zip" . -x 'tmp/*'
@@ -50,7 +68,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "${GITHUB_REF_NAME}" "rootly-zendesk-${GITHUB_REF_NAME}.zip" --repo "${GITHUB_REPOSITORY}" --generate-notes
       - name: Upload to Zendesk
-        env:
-          ZENDESK_OAUTH_CLIENT_ID: ${{ secrets.ZENDESK_OAUTH_CLIENT_ID }}
-          ZENDESK_OAUTH_CLIENT_SECRET: ${{ secrets.ZENDESK_OAUTH_CLIENT_SECRET }}
         run: $ZCLI apps:update dist
