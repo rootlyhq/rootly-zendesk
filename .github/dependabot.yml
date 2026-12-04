@@ -5,6 +5,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Conventional prefixes so release-please picks up dependency bumps:
+    # runtime deps cut a patch release, dev deps don't.
+    commit-message:
+      prefix: "fix(deps)"
+      prefix-development: "chore(deps)"
     open-pull-requests-limit: 20
     cooldown:
       default-days: 3
@@ -33,6 +38,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    commit-message:
+      prefix: "ci(deps)"
     open-pull-requests-limit: 20
     cooldown:
       default-days: 3
