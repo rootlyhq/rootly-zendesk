@@ -24,9 +24,9 @@
     "lint:fix": "oxlint --fix"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.4",
-    "@babel/preset-env": "^8.1.4",
-    "@babel/preset-react": "^8.0.1",
+    "@babel/core": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/preset-react": "^8.1.5",
     "@stylistic/eslint-plugin": "^5.10.0",
     "babel-jest": "^30.5.2",
     "babel-loader": "^10.1.1",
