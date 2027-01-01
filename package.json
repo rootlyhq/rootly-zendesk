@@ -46,7 +46,7 @@
     "webpack-cli": "^7.3.3"
   },
   "dependencies": {
-    "@reduxjs/toolkit": "^2.16.0",
+    "@reduxjs/toolkit": "^2.17.0",
     "@zendeskgarden/css-bedrock": "^10.0.0",
     "@zendeskgarden/react-buttons": "^9.16.1",
     "@zendeskgarden/react-forms": "^9.16.1",
@@ -61,7 +61,7 @@
     "qs": "^6.17.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-redux": "^9.3.2",
+    "react-redux": "^9.3.3",
     "styled-components": "^6.7.0"
   }
 }
